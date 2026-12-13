@@ -1,0 +1,34 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: airrigate_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: airrigate123
+      POSTGRES_DB: airrigate_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d airrigate_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: airrigate_api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:airrigate123@db:5432/airrigate_db
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:
