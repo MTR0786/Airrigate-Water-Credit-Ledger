@@ -256,6 +256,39 @@ Verify the ledger:
 python verify_replay.py
 ```
 
+### Replay Results
+
+The application was tested using all 49 requests provided in `operations.jsonl`.
+
+**Request Summary:**
+
+- Total requests: 49
+- Successful requests (HTTP 201): 26
+- Rejected requests: 23
+
+**Rejected Requests by Error Code:**
+
+| Error Code | Count |
+|---|---:|
+| insufficient_balance | 5 |
+| wrong_account_type | 3 |
+| invalid_quantity | 3 |
+| idempotency_key_reused | 2 |
+| account_not_found | 2 |
+| missing_beneficiary | 2 |
+| account_exists | 1 |
+| invalid_account_id | 1 |
+| batch_exists | 1 |
+| same_account | 1 |
+| batch_not_found | 1 |
+| missing_idempotency_key | 1 |
+| **Total** | **23** |
+
+All 49 operations were processed in the specified order. Successful idempotent retries returned the original response without creating duplicate ledger transactions.
+
+The detailed results are available in `results.csv`.
+
+
 ### Latest Audit Results
 
 | Audit Check | Result |
@@ -308,3 +341,4 @@ Developed as part of the Airrigate Backend Intern Assignment.
 **Project:** Water Credit Ledger
 
 **Backend:** Python | FastAPI | PostgreSQL | SQLAlchemy | Docker
+
